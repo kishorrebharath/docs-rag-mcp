@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "docs-rag-mcp"
+version = "0.1.0"
+description = "An MCP server for retrieval-augmented question answering over local documents"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Bharath Kishorre S" }]
+keywords = ["mcp", "rag", "llm", "bm25", "model-context-protocol"]
+dependencies = ["mcp>=2.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+
+[project.scripts]
+docs-rag-mcp = "docs_rag_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/docs_rag_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+asyncio_mode = "auto"
