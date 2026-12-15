@@ -1,0 +1,6 @@
+Rate limits
+
+Most REST APIs return HTTP 429 Too Many Requests when a client exceeds its quota. Read the
+Retry-After header when it is present and wait that long before retrying. Otherwise back off
+exponentially (1s, 2s, 4s) with a little random jitter, and cap the number of retries.
+Batch requests where the API allows it to stay under the limit.
